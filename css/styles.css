@@ -1,0 +1,216 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css");
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    height: 100dvh;
+    background-color: red;
+}
+
+/* General */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #cfcfcf;
+}
+
+/* Carrusel */
+.carrusel {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    display: flex;
+    background-color: #000;
+
+    /* Truco para contener a un position absolute */
+    position: relative;
+}
+
+.controles {
+    padding: 20px;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 60px 1fr repeat(4, auto) 1fr 60px;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.circulo {
+    width: 15px;
+    height: 15px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    pointer-events: auto;
+    cursor: pointer;
+    align-self: end;
+    background-color: transparent;
+    /* animacion
+    animation: circulos 30s infinite; */
+}
+
+/* .circulo1 {
+    animation: circulo1 30s infinite;
+}
+
+.circulo2 {
+    animation: circulo2 30s infinite;
+}
+
+.circulo3 {
+    animation: circulo3 30s infinite;
+}
+
+.circulo4 {
+    animation: circulo4 30s infinite;
+} */
+
+.flecha {
+    font-size: 30px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carrusel__imagen {
+    flex: 1 0 100%;
+    object-fit: cover;
+    /* animation: carrusel 30s infinite; */
+}
+
+/* Animación de las tres imágenes pero con justify-content */
+/* @keyframes carrusel { 
+
+    0% {
+        transform: translateX(0);
+    }
+    15% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-100%);
+    }
+    40% {
+        transform: translateX(-100%);
+    }
+    50% {
+        transform: translateX(-200%);
+    }
+    65% {
+        transform: translateX(-200%);
+    }
+    75% {
+        transform: translateX(-300%);
+    }
+    90% {
+        transform: translateX(-300%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+} 
+
+/* Animaciones para los círculos indicadores */
+/* @keyframes circulo1 {
+    0% {
+        background-color: white;
+    }
+    15% {
+        background-color: white;
+    }
+    25% {
+        background-color: transparent;
+    }
+    100% {
+        background-color: transparent;
+    }
+} 
+
+@keyframes circulo2 {
+    0% {
+        background-color: transparent;
+    }
+    25% {
+        background-color: white;
+    }
+    40% {
+        background-color: white;
+    }
+    50% {
+        background-color: transparent;
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+@keyframes circulo3 {
+    0% {
+        background-color: transparent;
+    }
+    50% {
+        background-color: white;
+    }
+    65% {
+        background-color: white;
+    }
+    75% {
+        background-color: transparent;
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+@keyframes circulo4 {
+    0% {
+        background-color: transparent;
+    }
+    75% {
+        background-color: white;
+    }
+    90% {
+        background-color: white;
+    }
+    100% {
+        background-color: transparent;
+    }
+}   */
+
+.carrusel__imagen.active {
+    opacity: 1;
+    display: block;
+}
+
+.carrusel__imagen:not(.active) {
+    opacity: 0;  
+    display: none;
+}
+.circulo.active {
+    background-color: white;
+}
+.circulo:not(.active) {
+    background-color: transparent;
+
+}
